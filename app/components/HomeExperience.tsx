@@ -353,7 +353,7 @@ export default function HomeExperience({ services, portfolio }: { services: Serv
             <div className="hero-scanlines" />
           </div>
           <div className="hero-lines"><i /><i /><i /><i /><i /><i /><i /></div>
-          <div className="hero-title"><h1>Web Design, SEO &amp; Digital Marketing in <em>St. Catharines, Niagara</em></h1><p className="hero-intro">Assist My Day helps businesses in St. Catharines and across Niagara plan and build their digital presence. Our work brings web design, e-commerce, SEO, Google Ads, branding and custom software together around what your business needs to achieve. You may need a new website, a clearer enquiry process, better visibility for a service or a system that reduces manual work. We start by understanding your business, your customers and the actions you want people to take. From there, we can connect the website, content, campaigns and reporting so they support the same goal. Our St. Catharines team works with local businesses to turn project requirements into practical next steps, whether the priority is a focused website improvement or a wider digital project. Explore our services, view examples of our work, or tell us what you need help with. For a free SEO and website audit, call (905) 374-8878 or send us your project details.</p><EnquiryActions /></div>
+          <div className="hero-title"><h1>Web Design, SEO &amp; Digital Marketing in <em>St. Catharines, Niagara</em></h1><EnquiryActions /></div>
           <div className="hero-status">
             <div className="est"><span>◎</span><small>ST. CATHARINES</small></div>
 

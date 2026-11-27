@@ -347,14 +347,3 @@ body{font-size:var(--type-body);line-height:var(--type-leading);font-family:var(
 @media(max-width:900px){body:has(nav[aria-label="Quick contact"]){padding-bottom:100px}}
 @media(max-width:560px){.enquiry-actions{gap:10px}.enquiry-actions a{width:100%;font-size:14px}}
 @media(max-width:560px){.hero .hero-title h1{font-size:clamp(36px,10vw,54px);line-height:1.02;overflow-wrap:anywhere;max-width:100%}}
-
-.hero-title:has(.hero-intro){margin-top:0;width:min(1100px,100%)}
-.hero-intro{max-width:1000px;margin:24px 0 0;color:#d0d4e4;font-size:17px;line-height:1.6}
-.hero-sticky:has(.hero-intro){height:auto;min-height:100svh;padding-top:160px;padding-bottom:120px}
-@media(max-width:760px){
-  .hero:has(.hero-intro){height:auto!important;min-height:0!important}
-  .hero-sticky:has(.hero-intro){position:relative;height:auto;min-height:100svh;padding:130px 18px 52px}
-  .hero-intro{font-size:16px;line-height:1.6}
-}
-.hero-sticky:has(.hero-intro) .hero-status{position:relative;inset:auto;width:auto;margin-top:24px}
-@media(max-width:760px){.hero-title:has(.hero-intro){opacity:1;transform:none}.hero-sticky:has(.hero-intro) .hero-finale{display:none}.hero-sticky:has(.hero-intro) .hero-status{opacity:1;transform:none}}
