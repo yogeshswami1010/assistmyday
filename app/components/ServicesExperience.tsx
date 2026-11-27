@@ -114,7 +114,7 @@ export default function ServicesExperience({ services }: { services: ServiceItem
           <span>STRATEGY · DESIGN · TECHNOLOGY · GROWTH</span>
         </div>
         <div className={styles.heroContent}>
-          <h1 id="services-title">One team.<br />Every digital <em>advantage.</em></h1>
+          <h1 id="services-title">Web Design, SEO, Software &amp; Marketing Services in <em>St. Catharines</em></h1>
           <p>We connect software, web, brand, content, and performance marketing—so every part of your digital presence moves toward the same business goal.</p>
         </div>
         <div className={styles.heroCue}><span>↓</span> EXPLORE CAPABILITIES</div>
