@@ -24,7 +24,7 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
   const { currentPage } = await getBlogPagination(searchParams);
   return {
     title: "Web Design & SEO Tips for Niagara Businesses | Assist My Day",
-    description: "Practical thinking on software, web design, automation, SEO, and digital growth.",
+    description: "Practical web design, SEO & marketing tips for St. Catharines & Niagara businesses. Costs, timelines & what actually gets leads. Read & grow faster.",
     alternates: {
       canonical: currentPage === 1
         ? "https://assistmyday.com/blog"

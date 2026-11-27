@@ -8,7 +8,7 @@ import styles from "./ServicesExperience.module.css";
 
 
 
-const process = [
+const deliverySteps = [
   ["01", "Discover", "We clarify the challenge, audience, operational context, and success measures."],
   ["02", "Define", "We turn the opportunity into a practical roadmap, scope, and delivery plan."],
   ["03", "Build", "We design, develop, launch, and measure with one accountable senior team."],
@@ -170,7 +170,7 @@ export default function ServicesExperience({ services }: { services: ServiceItem
           </div>
           <div className={styles.timeline}>
             <div className={styles.timelineLine} aria-hidden="true"><i /></div>
-            {process.map(([number, title, copy], index) => (
+            {deliverySteps.map(([number, title, copy], index) => (
               <article className={`${styles.processStep} ${styles.reveal}`} style={{ transitionDelay: `${index * 90}ms` }} key={number}>
                 <span>{number}</span><b aria-hidden="true" />
                 <h3>{title}</h3><p>{copy}</p>

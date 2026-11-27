@@ -4,7 +4,7 @@ import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us — Web Design & SEO St. Catharines | Assist My Day",
-  description: "Talk to Assistmyday about your software, website, automation, or digital marketing project.",
+  description: "Contact Assist My Day in St. Catharines for web design & SEO. 73 Ontario St, Unit 103A. Call (905) 374-8878 — we reply in 1 business day.",
 };
 
 export default function ContactPage() {

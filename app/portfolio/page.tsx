@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 
 export const metadata: Metadata = {
   title: "Web Design Portfolio — St. Catharines Work | Assist My Day",
-  description: "Selected software, website, brand, and digital marketing work by Assistmyday.",
+  description: "See real websites & marketing results for St. Catharines & Niagara businesses. Browse our portfolio & imagine yours next. Call (905) 374-8878 today.",
 };
 
 export default async function PortfolioPage() {

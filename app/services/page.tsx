@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 
 export const metadata: Metadata = {
   title: "Services | Assistmyday",
-  description: "Software development, high-performance websites, digital marketing, branding, and automation services.",
+  description: "Web design, SEO, Google Ads, branding & software in St. Catharines & Niagara. One local team, clear pricing, real results. Call (905) 374-8878 today.",
 };
 
 export default async function ServicesPage() {

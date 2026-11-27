@@ -4,7 +4,7 @@ import CustomSoftwareExperience from "../../components/CustomSoftwareExperience"
 
 export const metadata: Metadata = {
   title: "Custom Software Development in St. Catharines | Assist My Day",
-  description: "Purpose-built platforms, portals, dashboards, integrations, and automation designed around your business.",
+  description: "Custom software, portals & automations in St. Catharines built around your workflow. Save time & scale faster. Call (905) 374-8878 for a free consultation.",
 };
 
 // This page contains interactive client-side sections and should not be

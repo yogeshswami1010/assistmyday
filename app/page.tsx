@@ -7,6 +7,7 @@ export const runtime = "nodejs";
 
 export const metadata: Metadata = {
   title: "Web Design & SEO in St. Catharines | Assist My Day",
+  description: "Web design & SEO in St. Catharines. Fast websites, Google Ads & local SEO that turn searches into calls. Call (905) 374-8878 for a free audit.",
 };
 
 export default async function HomePage() {
