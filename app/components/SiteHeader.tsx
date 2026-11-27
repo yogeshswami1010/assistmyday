@@ -34,7 +34,7 @@ export default function SiteHeader({ active }: { active: string }) {
             </Link>
           </div>
           <nav className={styles.desktopNav} aria-label="Main navigation">
-            {navigation.slice(0, -1).map((item, index) => (
+            {navigation.map((item, index) => (
               <Fragment key={item.label}>
                 {item.label === "SERVICES" ? <div className={styles.desktopServices}>
                   <Link href={item.href} aria-current={active === item.label ? "page" : undefined}>{item.label}</Link>
@@ -45,13 +45,14 @@ export default function SiteHeader({ active }: { active: string }) {
                     <Link href="/services/brand-content-social">Brand, Content &amp; Social <span>↗</span></Link>
                   </div>
                 </div> : <Link href={item.href} aria-current={active === item.label ? "page" : undefined}>{item.label}</Link>}
-                {index < navigation.length - 2 && <span className={styles.navSeparator} aria-hidden="true">/</span>}
+                {index < navigation.length - 1 && <span className={styles.navSeparator} aria-hidden="true">/</span>}
               </Fragment>
             ))}
           </nav>
           <Link className={styles.headerCta} href="/contact" aria-current={active === "CONTACT" ? "page" : undefined}>
             <span>START A PROJECT</span><b>↗</b>
           </Link>
+          <a className={styles.headerPhone} href="tel:+19053748878">+1 (905) 374-8878</a>
           <button className={styles.menuButton} onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="site-mobile-nav">
             MENU <span>{menuOpen ? "×" : "＝"}</span>
           </button>
@@ -80,6 +81,10 @@ export default function SiteHeader({ active }: { active: string }) {
           <div>{socialLinks.map((item) => <a href={item.href} key={item.label} target="_blank" rel="noopener noreferrer">{item.label}<b>↗</b></a>)}</div>
         </div>
       </nav>
+      {active === "HOME" && !menuOpen && <nav className={styles.mobileContactBar} aria-label="Quick contact">
+        <a href="tel:+19053748878">Call Now</a>
+        <a href="/contact?service=Free%20Audit">Free Audit</a>
+      </nav>}
     </>
   );
 }

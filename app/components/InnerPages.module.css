@@ -87,3 +87,20 @@
 @media(prefers-reduced-motion:reduce){.mobileSubmenu{transition:none}}
 
 .shell :global(.contact-form .contact-consent){grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;font:13px/1.45 var(--font-geist-sans),sans-serif;color:#555b74}.shell :global(.contact-form .contact-consent input){width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;padding:0;border:1px solid #aeb3c4;accent-color:var(--violet)}.shell :global(.contact-form .contact-consent a){color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+
+.headerPhone{white-space:nowrap;color:#fff;font:14px/1.3 var(--font-geist-sans),sans-serif}
+.mobileContactBar{display:none}
+@media(min-width:901px) and (max-width:1400px){
+  .headerInner{gap:12px}
+  .brand{width:150px}
+  .desktopNav{min-width:0;padding:0;flex:1}
+  .desktopNav a{padding:16px 8px;font-size:13px}
+  .headerCta{min-width:135px;padding-inline:10px;gap:8px}
+  .headerPhone{font-size:12px}
+}
+@media(max-width:900px){
+  .headerPhone{display:none}
+  .mobileContactBar{position:fixed;z-index:85;left:10px;right:96px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:14px;background:#080917;box-shadow:0 4px 24px #0004}
+  .mobileContactBar a{display:grid;place-items:center;min-height:46px;padding:8px;color:#fff;border:1px solid #5bb8e8;border-radius:8px;font-size:14px}
+  .mobileContactBar a:last-child{background:#5bb8e8;color:#080917}
+}

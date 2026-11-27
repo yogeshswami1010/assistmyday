@@ -1,4 +1,5 @@
 "use client";
+import EnquiryActions from "./EnquiryActions";
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
@@ -50,7 +51,7 @@ export default function ServiceDetailExperience({ detail, projects }: { detail: 
         </div>
         <div className={styles.brandBoardFoot}><span>VOICE</span><span>IDENTITY</span><span>CONTENT</span><span>SOCIAL</span></div>
       </div>}
-      <div className={`${styles.heroContent} ${webStyles.heroContent}`}><div><small>{detail.kicker}</small><h1 id={`service-${detail.number}`}>{detail.hero[0]}{" "}<br /><em>{detail.hero[1]}</em></h1>{projects && <><p className={webStyles.intro}>{detail.intro}</p><div className={webStyles.actions}><a href="/portfolio">View Our Website Projects <span aria-hidden="true">↗</span></a><a href="#service-contact">Discuss Your Website <span aria-hidden="true">↓</span></a></div></>}</div></div>
+      <div className={`${styles.heroContent} ${webStyles.heroContent}`}><div><small>{detail.kicker}</small><h1 id={`service-${detail.number}`}>{detail.hero[0]}{" "}<br /><em>{detail.hero[1]}</em></h1><EnquiryActions />{projects && <><p className={webStyles.intro}>{detail.intro}</p><div className={webStyles.actions}><a href="/portfolio">View Our Website Projects <span aria-hidden="true">↗</span></a><a href="#service-contact">Discuss Your Website <span aria-hidden="true">↓</span></a></div></>}</div></div>
       <div className={`${styles.scrollCue} ${webStyles.scrollCue}`}><span>↓</span> EXPLORE THE SERVICE</div>
     </section>
     <div className={styles.marquee} aria-hidden="true"><div>{rail.map((item,index)=><span key={`${item}-${index}`}>{item} <i>✦</i> </span>)}</div></div>
