@@ -60,7 +60,6 @@ export default function ContactForm({ redirectOnSuccess = false, initialService 
       <label>EMAIL<input type="email" name="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required={!phone.trim()} /></label>
       <label>COMPANY<input type="text" name="company" autoComplete="organization" maxLength={180} /></label>
       <label>PHONE<input type="tel" name="phone" autoComplete="tel" maxLength={60} value={phone} onChange={(event) => setPhone(event.target.value)} required={!email.trim()} /></label>
-      <p className="contact-form-hint">Please provide at least one email address or phone number.</p>
       <label>SERVICE NEEDED<select name="service" defaultValue={initialService}>
         <option value="">Select a service</option>
         {["Web Design", "SEO", "Google Ads", "Branding", "Software", "Not sure", "Free Audit"].map((service) => <option key={service}>{service}</option>)}

@@ -339,9 +339,8 @@ body{font-size:var(--type-body);line-height:var(--type-leading);font-family:var(
 .enquiry-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 18px;border:1px solid #5bb8e8;border-radius:10px;color:#fff;font:15px/1.4 var(--font-geist-sans),sans-serif}
 .enquiry-actions a:last-child{background:#5bb8e8;color:#080917}
 .enquiry-actions a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.contact-form-intro,.contact-form-hint,.contact-message{grid-column:1/-1}
+.contact-form-intro,.contact-message{grid-column:1/-1}
 .contact-form-intro{margin:0;font-size:17px;line-height:1.5}
-.contact-form-hint{margin:0;font-size:13px;line-height:1.4}
 .contact-form select{width:100%;min-height:46px;padding:10px 4px;border:0;border-bottom:1px solid #aeb3c4;background:#fff;color:#17174f;font:16px var(--font-geist-sans),sans-serif}
 .contact-form select:focus-visible{outline:2px solid #4b4fd8;outline-offset:3px}
 @media(max-width:900px){body:has(nav[aria-label="Quick contact"]){padding-bottom:100px}}
