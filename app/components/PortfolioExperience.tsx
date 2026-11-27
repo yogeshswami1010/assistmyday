@@ -208,7 +208,7 @@ export default function PortfolioExperience({ projects }: { projects: PortfolioP
           </div>
           <div className={styles.heroCopy}>
             <p>ASSISTMYDAY / SELECTED PROJECTS</p>
-            <h1 id="portfolio-title" className={styles.heroTitle}>OUR <em>WORK</em></h1>
+            <h1 id="portfolio-title" className={styles.heroTitle}>Our Work — Websites &amp; Marketing for <em>Niagara Businesses</em></h1>
             <span>A curated showcase of websites, digital products, brands, and growth experiences.</span>
           </div>
           <div className={styles.scrollCue}><i>↓</i> SCROLL TO EXPLORE</div>

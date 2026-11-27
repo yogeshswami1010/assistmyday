@@ -12,7 +12,7 @@ const capabilities = [
   ["04", "Workflow automation", "Purpose-built automation that removes repetitive work and keeps operations moving."],
 ] as const;
 
-const process = [
+const deliverySteps = [
   ["01", "Discover", "Map the users, workflow, constraints, and business outcome."],
   ["02", "Design", "Shape the product architecture, experience, and delivery roadmap."],
   ["03", "Build", "Develop in visible milestones with testing and regular feedback."],
@@ -103,7 +103,7 @@ export default function CustomSoftwareExperience() {
 
       <section className={styles.processSection} aria-labelledby="delivery-title">
         <header className={`${styles.processHeader} ${styles.reveal}`}><p>HOW WE DELIVER</p><h2 id="delivery-title">Clear milestones.<br /><em>Visible progress.</em></h2></header>
-        <div className={styles.process}>{process.map(([number, title, copy]) => (
+        <div className={styles.process}>{deliverySteps.map(([number, title, copy]) => (
           <article className={styles.reveal} key={number}><span>{number}</span><div className={styles.dot} /><h3>{title}</h3><p>{copy}</p></article>
         ))}</div>
       </section>

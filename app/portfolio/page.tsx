@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Assistmyday",
+  title: "Web Design Portfolio — St. Catharines Work | Assist My Day",
   description: "Selected software, website, brand, and digital marketing work by Assistmyday.",
 };
 

@@ -3,7 +3,7 @@ import InnerPages from "../../components/InnerPages";
 import CustomSoftwareExperience from "../../components/CustomSoftwareExperience";
 
 export const metadata: Metadata = {
-  title: "Custom Software Development | Assistmyday",
+  title: "Custom Software Development in St. Catharines | Assist My Day",
   description: "Purpose-built platforms, portals, dashboards, integrations, and automation designed around your business.",
 };
 

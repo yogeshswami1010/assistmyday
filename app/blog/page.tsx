@@ -23,7 +23,7 @@ async function getBlogPagination(searchParams: BlogPageProps["searchParams"]) {
 export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
   const { currentPage } = await getBlogPagination(searchParams);
   return {
-    title: "Insights | Assistmyday",
+    title: "Web Design & SEO Tips for Niagara Businesses | Assist My Day",
     description: "Practical thinking on software, web design, automation, SEO, and digital growth.",
     alternates: {
       canonical: currentPage === 1
@@ -40,7 +40,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   return (
     <InnerPages active="BLOG">
       <section className="inner-hero">
-        <div><p className="inner-kicker">INSIGHTS / IDEAS</p><h1>Useful thinking for better digital <em>decisions.</em></h1></div>
+        <div><p className="inner-kicker">INSIGHTS / IDEAS</p><h1>Web Design &amp; SEO Tips for <em>St. Catharines &amp; Niagara Businesses</em></h1></div>
         <p className="inner-hero-copy">Perspectives on software, websites, automation, marketing, and the systems behind sustainable growth.</p>
       </section>
       <section className="inner-section" id="latest-posts">
