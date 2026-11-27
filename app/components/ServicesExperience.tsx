@@ -115,7 +115,7 @@ export default function ServicesExperience({ services }: { services: ServiceItem
         </div>
         <div className={styles.heroContent}>
           <h1 id="services-title">Web Design, SEO, Software &amp; Marketing Services in <em>St. Catharines</em></h1>
-          <p>We connect software, web, brand, content, and performance marketing—so every part of your digital presence moves toward the same business goal.</p>
+          <p>Our St. Catharines team helps Niagara businesses connect web design, e-commerce, SEO, Google Ads, branding and custom software. Explore the services below to find support for your website, local visibility, campaigns or internal workflows. We will discuss your priorities, review what you already have and define a practical scope for your project.</p>
         </div>
         <div className={styles.heroCue}><span>↓</span> EXPLORE CAPABILITIES</div>
       </section>
