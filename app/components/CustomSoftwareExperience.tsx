@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import ContactForm from "../contact/ContactForm";
 import styles from "./CustomSoftwareExperience.module.css";
+import heroStyles from "./WebsiteProjects.module.css";
 
 const capabilities = [
   ["01", "Web applications", "Secure, responsive products that simplify complex customer and team workflows."],
@@ -55,10 +56,10 @@ export default function CustomSoftwareExperience() {
 
   return (
     <div ref={rootRef} className={styles.experience}>
-      <section className={styles.hero} aria-labelledby="software-title">
+      <section className={`${styles.hero} ${heroStyles.hero}`} aria-labelledby="software-title">
         <div className={styles.grid} aria-hidden="true" />
-        <div className={styles.heroTop}><p>ASSISTMYDAY / SERVICES / 01</p><span>CUSTOM SOFTWARE DEVELOPMENT</span></div>
-        <div className={styles.softwareVisual} aria-hidden="true">
+        <div className={`${styles.heroTop} ${heroStyles.heroTop}`}><p>ASSISTMYDAY / SERVICES / 01</p><span>CUSTOM SOFTWARE DEVELOPMENT</span></div>
+        <div className={`${styles.softwareVisual} ${heroStyles.visual}`} aria-hidden="true">
           <div className={styles.softwareHeader}><span>PRODUCT SYSTEM / 01</span><b>● OPERATIONAL</b></div>
           <div className={styles.softwareCanvas}>
             <div className={styles.softwareCore}><small>CORE</small><strong>AMD</strong><i /></div>
@@ -70,11 +71,11 @@ export default function CustomSoftwareExperience() {
           </div>
           <div className={styles.softwareFooter}><span>4 CONNECTED MODULES</span><span>SYNC 12ms</span></div>
         </div>
-        <div className={styles.heroContent}>
+        <div className={`${styles.heroContent} ${heroStyles.heroContent}`}>
           <div><small>SYSTEMS THAT SCALE</small><h1 id="software-title">Custom Software Development in <em>St. Catharines</em></h1></div>
 
         </div>
-        <div className={styles.scrollCue}><span>↓</span> EXPLORE THE SYSTEM</div>
+        <div className={`${styles.scrollCue} ${heroStyles.scrollCue}`}><span>↓</span> EXPLORE THE SYSTEM</div>
       </section>
 
       <div className={styles.marquee} aria-hidden="true"><div>PLATFORMS <i>✦</i> PORTALS <i>✦</i> AUTOMATION <i>✦</i> INTEGRATIONS <i>✦</i> DASHBOARDS <i>✦</i> PLATFORMS <i>✦</i> PORTALS <i>✦</i> AUTOMATION <i>✦</i> INTEGRATIONS <i>✦</i> DASHBOARDS <i>✦</i></div></div>
