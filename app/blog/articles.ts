@@ -1,6 +1,8 @@
 import importedArticleData from "../../data/imported-blog-articles.json";
 import type { BlogArticle } from "../../lib/content-types";
 import { sanitizeBlogHtml } from "../../lib/content-validation";
+import additionalArticleData from "../../data/additional-blog-articles.json";
+import { applyBlogEditorialUpdate } from "../../lib/blog-editorial";
 
 export type { ArticleSection, BlogArticle } from "../../lib/content-types";
 
@@ -97,10 +99,10 @@ const articleSeeds: Omit<BlogArticle, "sortOrder" | "published">[] = [
   },
 ];
 
-const importedArticles = (importedArticleData as BlogArticle[]).map((article) => ({
-  ...article,
-  contentHtml: article.contentHtml ? sanitizeBlogHtml(article.contentHtml, article.slug) : "",
-}));
+const importedArticles = [...importedArticleData, ...additionalArticleData].map((source) => {
+  const article = applyBlogEditorialUpdate(source as BlogArticle);
+  return { ...article, contentHtml: article.contentHtml ? sanitizeBlogHtml(article.contentHtml, article.slug) : "" };
+});
 
 export const articles: BlogArticle[] = [
   ...importedArticles,

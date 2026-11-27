@@ -1,11 +1,19 @@
 import type { NextConfig } from "next";
 import { legacyBlogSlugs } from "./lib/blog-migration";
+import { blogRedirects } from "./lib/blog-redirects";
 
 const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
-      ...legacyBlogSlugs.flatMap(slug => [
+      ...Object.entries(blogRedirects).flatMap(([slug, destination]) =>
+        [`/blog/${slug}`, `/blog/${slug}/`, `/${slug}`, `/${slug}/`].map(source => ({
+          source, destination, statusCode: 301 as const,
+        })),
+      ),
+      { source: "/category/web-design", destination: "/blog", statusCode: 301 },
+      { source: "/category/web-design/", destination: "/blog", statusCode: 301 },
+      ...legacyBlogSlugs.filter(slug => !blogRedirects[slug]).flatMap(slug => [
         { source: `/${slug}/`, destination: `/blog/${slug}`, statusCode: 301 as const },
         { source: `/${slug}`, destination: `/blog/${slug}`, statusCode: 301 as const },
       ]),

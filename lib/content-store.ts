@@ -3,6 +3,8 @@ import { articles as blogSeeds } from "../app/blog/articles";
 import { portfolioSeeds, serviceSeeds } from "./content-seeds";
 import type { BlogArticle, ContactSubmissionRecord, ContentKind, PortfolioProject, ServiceItem } from "./content-types";
 import { sanitizeBlogHtml } from "./content-validation";
+import { applyBlogEditorialUpdate, revisedBlogSlugs } from "./blog-editorial";
+import { blogRedirects } from "./blog-redirects";
 
 type PortfolioRow = RowDataPacket & {
   id: number; title: string; slug: string; category: string; image_url: string;
@@ -217,6 +219,40 @@ async function initializeSchema() {
       [item.slug, item.category, item.title, item.image || "", item.excerpt, item.date, item.readTime, item.accent, item.intro, item.contentHtml || "", JSON.stringify(item.sections), item.sortOrder, item.published ? 1 : 0],
     );
   });
+  await migrateBlogEditorial();
+}
+
+async function migrateBlogEditorial() {
+  const pool = getPool();
+  await pool.query(`CREATE TABLE IF NOT EXISTS amd_content_migrations (
+    migration_key VARCHAR(120) PRIMARY KEY,
+    applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    const [marker] = await connection.execute<ResultSetHeader>(
+      "INSERT IGNORE INTO amd_content_migrations (migration_key) VALUES (?)",
+      ["blog-editorial-2026-11-27-v1"],
+    );
+    if (marker.affectedRows) {
+      for (const slug of revisedBlogSlugs) {
+        const [rows] = await connection.execute<BlogRow[]>("SELECT * FROM amd_blogs WHERE slug = ? FOR UPDATE", [slug]);
+        if (!rows[0]) continue;
+        const article = applyBlogEditorialUpdate(mapBlog(rows[0]));
+        await connection.execute(
+          "UPDATE amd_blogs SET title=?, excerpt=?, display_date=?, read_time=?, intro=?, content_html=?, sections_json=? WHERE id=?",
+          [article.title, article.excerpt, article.date, article.readTime, article.intro, article.contentHtml || "", JSON.stringify(article.sections), rows[0].id],
+        );
+      }
+    }
+    await connection.commit();
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
 }
 
 async function seedTable<T>(table: string, seeds: T[], insert: (item: T) => Promise<void>) {
@@ -318,11 +354,12 @@ export async function getBlogArticles(includeUnpublished = false, strict = false
       || a.sortOrder - b.sortOrder;
   };
   try {
-    return (await getBlogArticlesFromDatabase(includeUnpublished)).sort(newestFirst);
+    return (await getBlogArticlesFromDatabase(includeUnpublished))
+      .filter(item => includeUnpublished || !blogRedirects[item.slug]).sort(newestFirst);
   } catch (error) {
     if (strict) throw error;
     console.error("Blog database unavailable; using built-in content.", error);
-    return blogSeeds.filter((item) => includeUnpublished || item.published).sort(newestFirst);
+    return blogSeeds.filter((item) => includeUnpublished || (item.published && !blogRedirects[item.slug])).sort(newestFirst);
   }
 }
 

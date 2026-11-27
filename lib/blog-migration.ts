@@ -1,3 +1,5 @@
+import { blogRedirects } from "./blog-redirects";
+
 // Historical article paths retained for direct, one-hop redirects.
 export const legacyBlogSlugs = [
   "cost-breakdown-of-website-and-app-development-in-st-catharines",
@@ -92,7 +94,10 @@ export function migratedHref(href: string): string {
     const url = new URL(href, "https://assistmyday.com");
     if (!["assistmyday.com", "www.assistmyday.com"].includes(url.hostname)) return href;
     const path = url.pathname.replace(/\/$/, "");
-    const destination = legacyPaths.get(path)
+    const blogSlug = path.startsWith("/blog/") ? path.slice(6) : path.slice(1);
+    const destination = (path === "/category/web-design" ? "/blog" : undefined)
+      || blogRedirects[blogSlug]
+      || legacyPaths.get(path)
       || (["/service/web-development", "/service/website-development-company-in-stcatharines"].includes(path) ? servicePath : undefined);
     return destination ? destination + url.search + url.hash : href;
   } catch { return href; }
