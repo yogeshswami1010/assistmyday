@@ -49,10 +49,9 @@ export default function SiteHeader({ active }: { active: string }) {
               </Fragment>
             ))}
           </nav>
-          <Link className={styles.headerCta} href="/contact" aria-current={active === "CONTACT" ? "page" : undefined}>
-            <span>START A PROJECT</span><b>↗</b>
-          </Link>
-          <a className={styles.headerPhone} href="tel:+19053748878">+1 (905) 374-8878</a>
+          <a className={styles.headerCta} href="tel:+19053748878">
+            <span>+1 (905) 374-8878</span><b aria-hidden="true">↗</b>
+          </a>
           <button className={styles.menuButton} onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="site-mobile-nav">
             MENU <span>{menuOpen ? "×" : "＝"}</span>
           </button>
