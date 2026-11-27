@@ -352,7 +352,7 @@ export default function HomeExperience({ services, portfolio }: { services: Serv
             <div className="hero-scanlines" />
           </div>
           <div className="hero-lines"><i /><i /><i /><i /><i /><i /><i /></div>
-          <div className="hero-title"><h1>Software that scales.</h1><h1>Marketing that <em>converts.</em></h1></div>
+          <div className="hero-title"><h1>Web Design, SEO &amp; Digital Marketing in <em>St. Catharines, Niagara</em></h1></div>
           <div className="hero-status">
             <div className="est"><span>◎</span><small>ST. CATHARINES</small></div>
             <p>Custom software, high-performance websites, and full-funnel digital marketing built around your growth.</p>
