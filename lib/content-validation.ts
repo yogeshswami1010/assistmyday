@@ -120,6 +120,7 @@ export function parseContent(kind: ContentKind, value: unknown): PortfolioProjec
     category: optionalText(input.category, "INSIGHTS", 120) || "INSIGHTS",
     title,
     image: optionalContentUrl(input.image, "Featured image"),
+    imageAlt: optionalText(input.imageAlt, "", 500),
     excerpt,
     date: optionalText(input.date, currentDisplayDate(), 40) || currentDisplayDate(),
     readTime: optionalText(input.readTime, `${Math.max(1, Math.ceil(wordCount / 200))} MIN READ`, 40),

@@ -346,3 +346,5 @@ body{font-size:var(--type-body);line-height:var(--type-leading);font-family:var(
 @media(max-width:900px){body:has(nav[aria-label="Quick contact"]){padding-bottom:100px}}
 @media(max-width:560px){.enquiry-actions{gap:10px}.enquiry-actions a{width:100%;font-size:14px}}
 @media(max-width:560px){.hero .hero-title h1{font-size:clamp(36px,10vw,54px);line-height:1.02;overflow-wrap:anywhere;max-width:100%}}
+.hero-static-mark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.12}.hero-static-mark img{width:min(55vw,550px);height:auto}
+img[data-legacy-contact-footer="true"]{object-position:top;transform:scale(1.18);transform-origin:top center}

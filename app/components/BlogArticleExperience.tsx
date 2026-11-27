@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { BlogArticle } from "../../lib/content-types";
 import styles from "./BlogArticleExperience.module.css";
+import { hasLegacyImageContactFooter } from "../../lib/blog-image-alt";
 
 export default function BlogArticleExperience({ article, related, recent }: { article: BlogArticle; related: BlogArticle[]; recent: BlogArticle[] }) {
   const articleRef = useRef<HTMLElement>(null);
@@ -44,7 +45,7 @@ export default function BlogArticleExperience({ article, related, recent }: { ar
       <div className={styles.readingProgress} aria-hidden="true"><div ref={progressRef} /></div>
       <header className={styles.hero}>
         <div className={styles.heroNoise} aria-hidden="true" />
-        {article.image && <div className={styles.heroImage} aria-hidden="true"><Image src={article.image} alt="" fill sizes="100vw" priority unoptimized /></div>}
+        {article.image && <div className={styles.heroImage} aria-hidden="true"><Image src={article.image} alt="" data-legacy-contact-footer={hasLegacyImageContactFooter(article.image)} fill sizes="100vw" priority unoptimized /></div>}
         <div className={styles.heroMeta}><Link href="/blog">← ALL INSIGHTS</Link><span>{article.category}</span><time>PUBLISHED {article.date}</time><span>{article.readTime}</span></div>
         <h1>{article.title}</h1>
       </header>
@@ -64,7 +65,7 @@ export default function BlogArticleExperience({ article, related, recent }: { ar
           <a className={styles.contactLink} href="/contact">DISCUSS THIS TOPIC <span>↗</span></a>
         </aside>
         <div className={styles.content}>
-          {article.image && <div className={styles.contentFeature}><Image src={article.image} alt={article.title} fill sizes="(max-width: 900px) 100vw, 60vw" unoptimized /></div>}
+          {article.image && <div className={styles.contentFeature}><Image src={article.image} alt={article.imageAlt || article.title} data-legacy-contact-footer={hasLegacyImageContactFooter(article.image)} fill sizes="(max-width: 900px) 100vw, 60vw" unoptimized /></div>}
           {article.contentHtml ? (
             <section id="article-content" className={`${styles.contentSection} ${styles.visible}`}>
               <span>01</span>

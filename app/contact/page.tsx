@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const initialService = (await searchParams).service === "Free Audit" ? "Free Audit" : "";
   return (
-    <InnerPages active="CONTACT">
+    <InnerPages active="CONTACT" page={{ path: "/contact", name: "Contact Assist My Day" }}>
       <section className="inner-hero">
         <div><p className="inner-kicker">START A CONVERSATION</p><h1>Contact a Web Design &amp; SEO Agency in <em>St. Catharines</em></h1></div>
         <p className="inner-hero-copy">Tell us what you are trying to improve, launch, automate, or grow. We will help turn it into a focused digital plan.</p>

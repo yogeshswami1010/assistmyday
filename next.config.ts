@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
+      ...["/finance-banking", "/real-estate", "/medical-professionals"].flatMap(path =>
+        [path, path + "/"].map(source => ({
+          source,
+          destination: path === "/medical-professionals" ? "/services" : "/services/websites-ecommerce",
+          statusCode: 301 as const,
+        })),
+      ),
+      { source: "/service/web-development/", destination: "/services/websites-ecommerce", statusCode: 301 },
       ...Object.entries(blogRedirects).flatMap(([slug, destination]) =>
         [`/blog/${slug}`, `/blog/${slug}/`, `/${slug}`, `/${slug}/`].map(source => ({
           source, destination, statusCode: 301 as const,

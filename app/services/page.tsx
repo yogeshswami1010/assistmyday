@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 
 export default async function ServicesPage() {
   const services = await getServices();
-  return <InnerPages active="SERVICES"><ServicesExperience services={services} /></InnerPages>;
+  return <InnerPages active="SERVICES" page={{ path: "/services", name: "Services" }}><ServicesExperience services={services} /></InnerPages>;
 }

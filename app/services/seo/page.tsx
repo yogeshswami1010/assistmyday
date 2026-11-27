@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SeoPage() {
   return (
-    <InnerPages active="SERVICES">
+    <InnerPages active="SERVICES" page={{ path: "/services/seo", name: "SEO Services in St. Catharines & Niagara", parent: { path: "/services", name: "Services" } }}>
       <section className="inner-hero">
         <div>
           <p className="inner-kicker">LOCAL SEARCH / SEO</p>

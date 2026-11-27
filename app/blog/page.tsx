@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { hasLegacyImageContactFooter } from "../../lib/blog-image-alt";
 import { cache } from "react";
 import InnerPages from "../components/InnerPages";
 import { getBlogArticles } from "../../lib/content-store";
@@ -38,7 +39,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const visibleArticles = articles.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
   const pageHref = (page: number) => page === 1 ? "/blog#latest-posts" : `/blog?page=${page}#latest-posts`;
   return (
-    <InnerPages active="BLOG">
+    <InnerPages active="BLOG" page={{ path: "/blog", name: "Web Design & SEO Tips for Niagara Businesses" }}>
       <section className="inner-hero">
         <div><p className="inner-kicker">INSIGHTS / IDEAS</p><h1>Web Design &amp; SEO Tips for <em>St. Catharines &amp; Niagara Businesses</em></h1></div>
         <p className="inner-hero-copy">Perspectives on software, websites, automation, marketing, and the systems behind sustainable growth.</p>
@@ -55,7 +56,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   {article.image ? (
                     <Image
                       src={article.image}
-                      alt={article.title}
+                      alt={article.imageAlt || article.title}
+                      data-legacy-contact-footer={hasLegacyImageContactFooter(article.image)}
                       fill
                       sizes="(max-width: 900px) 100vw, 33vw"
                       unoptimized

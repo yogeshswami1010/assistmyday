@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 
 export default async function PortfolioPage() {
   const projects = await getPortfolioProjects();
-  return <InnerPages active="PORTFOLIO"><PortfolioExperience projects={projects} /></InnerPages>;
+  return <InnerPages active="PORTFOLIO" page={{ path: "/portfolio", name: "Portfolio" }}><PortfolioExperience projects={projects} /></InnerPages>;
 }

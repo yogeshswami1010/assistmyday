@@ -14,5 +14,5 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export default function CustomSoftwareDevelopmentPage() {
-  return <InnerPages active="SERVICES"><CustomSoftwareExperience /></InnerPages>;
+  return <InnerPages active="SERVICES" page={{ path: "/services/custom-software-development", name: "Custom Software Development in St. Catharines", parent: { path: "/services", name: "Services" } }}><CustomSoftwareExperience /></InnerPages>;
 }

@@ -5,6 +5,7 @@ import type { BlogArticle, ContactSubmissionRecord, ContentKind, PortfolioProjec
 import { sanitizeBlogHtml } from "./content-validation";
 import { applyBlogEditorialUpdate, revisedBlogSlugs } from "./blog-editorial";
 import { blogRedirects } from "./blog-redirects";
+import { reviewedBlogImageAlt } from "./blog-image-alt";
 
 type PortfolioRow = RowDataPacket & {
   id: number; title: string; slug: string; category: string; image_url: string;
@@ -192,6 +193,14 @@ async function initializeSchema() {
   if (!imageColumn.length) await pool.query("ALTER TABLE amd_blogs ADD COLUMN image_url TEXT NULL AFTER title");
   const [contentColumn] = await pool.query<RowDataPacket[]>("SHOW COLUMNS FROM amd_blogs LIKE 'content_html'");
   if (!contentColumn.length) await pool.query("ALTER TABLE amd_blogs ADD COLUMN content_html LONGTEXT NULL AFTER intro");
+  const [altColumn] = await pool.query<RowDataPacket[]>("SHOW COLUMNS FROM amd_blogs LIKE 'image_alt'");
+  if (!altColumn.length) {
+    try {
+      await pool.query("ALTER TABLE amd_blogs ADD COLUMN image_alt TEXT NULL AFTER image_url");
+    } catch (error) {
+      if ((error as { code?: string }).code !== "ER_DUP_FIELDNAME") throw error;
+    }
+  }
   await seedTable("amd_portfolio", portfolioSeeds, async (item) => {
     await pool.execute(
       `INSERT INTO amd_portfolio (title, slug, category, image_url, project_url, description, size, side, sort_order, published)
@@ -214,9 +223,9 @@ async function initializeSchema() {
   });
   await seedTable("amd_blogs", blogSeeds, async (item) => {
     await pool.execute(
-      `INSERT INTO amd_blogs (slug, category, title, image_url, excerpt, display_date, read_time, accent, intro, content_html, sections_json, sort_order, published)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [item.slug, item.category, item.title, item.image || "", item.excerpt, item.date, item.readTime, item.accent, item.intro, item.contentHtml || "", JSON.stringify(item.sections), item.sortOrder, item.published ? 1 : 0],
+      `INSERT INTO amd_blogs (slug, category, title, image_url, image_alt, excerpt, display_date, read_time, accent, intro, content_html, sections_json, sort_order, published)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [item.slug, item.category, item.title, item.image || "", item.imageAlt || "", item.excerpt, item.date, item.readTime, item.accent, item.intro, item.contentHtml || "", JSON.stringify(item.sections), item.sortOrder, item.published ? 1 : 0],
     );
   });
   await migrateBlogEditorial();
@@ -277,6 +286,8 @@ const mapService = (row: ServiceRow): ServiceItem => ({
   published: Boolean(row.published),
 });
 const mapBlog = (row: BlogRow): BlogArticle => ({
+  imageAlt: row.image_alt || reviewedBlogImageAlt(row.image_url || ""),
+  updatedAt: row.updated_at && !Number.isNaN(new Date(row.updated_at).getTime()) ? new Date(row.updated_at).toISOString() : undefined,
   id: row.id, slug: row.slug, category: row.category, title: row.title, image: row.image_url || "", excerpt: row.excerpt,
   date: row.display_date, readTime: row.read_time, accent: row.accent, intro: row.intro, contentHtml: row.content_html ? sanitizeBlogHtml(row.content_html, row.slug) : "",
   sections: safeJson(row.sections_json, []), sortOrder: row.sort_order, published: Boolean(row.published),
@@ -464,8 +475,8 @@ export async function createContent(kind: ContentKind, value: PortfolioProject |
   }
   const item = value as BlogArticle;
   const [result] = await pool.execute<ResultSetHeader>(`INSERT INTO amd_blogs
-    (slug, category, title, image_url, excerpt, display_date, read_time, accent, intro, content_html, sections_json, sort_order, published)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, [item.slug, item.category, item.title, item.image || "", item.excerpt, item.date, item.readTime, item.accent, item.intro, item.contentHtml || "", JSON.stringify(item.sections), item.sortOrder, item.published ? 1 : 0]);
+    (slug, category, title, image_url, image_alt, excerpt, display_date, read_time, accent, intro, content_html, sections_json, sort_order, published)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, [item.slug, item.category, item.title, item.image || "", item.imageAlt || "", item.excerpt, item.date, item.readTime, item.accent, item.intro, item.contentHtml || "", JSON.stringify(item.sections), item.sortOrder, item.published ? 1 : 0]);
   await pool.execute("DELETE FROM amd_content_deletions WHERE kind = 'blogs' AND content_key = ?", [item.slug]);
   return result.insertId;
 }
@@ -483,8 +494,8 @@ export async function updateContent(kind: ContentKind, id: number, value: Portfo
       [item.number, item.title, item.label, item.copy, JSON.stringify(item.items), item.motif, item.sortOrder, item.published ? 1 : 0, id]);
   } else {
     const item = value as BlogArticle;
-    await pool.execute(`UPDATE amd_blogs SET slug=?, category=?, title=?, image_url=?, excerpt=?, display_date=?, read_time=?, accent=?, intro=?, content_html=?, sections_json=?, sort_order=?, published=? WHERE id=?`,
-      [item.slug, item.category, item.title, item.image || "", item.excerpt, item.date, item.readTime, item.accent, item.intro, item.contentHtml || "", JSON.stringify(item.sections), item.sortOrder, item.published ? 1 : 0, id]);
+    await pool.execute(`UPDATE amd_blogs SET slug=?, category=?, title=?, image_url=?, image_alt=?, excerpt=?, display_date=?, read_time=?, accent=?, intro=?, content_html=?, sections_json=?, sort_order=?, published=? WHERE id=?`,
+      [item.slug, item.category, item.title, item.image || "", item.imageAlt || "", item.excerpt, item.date, item.readTime, item.accent, item.intro, item.contentHtml || "", JSON.stringify(item.sections), item.sortOrder, item.published ? 1 : 0, id]);
   }
 }
 

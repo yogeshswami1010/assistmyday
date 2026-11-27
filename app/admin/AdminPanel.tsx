@@ -132,7 +132,8 @@ export default function AdminPanel({ email, databaseReady, databaseMessage, init
         </>}
         {active === "blogs" && <>
           <Field wide label="ARTICLE TITLE" value={field("title")} onChange={(v) => update("title", v)} placeholder="Enter the blog title" required />
-          <ImageUploadField value={field("image")} onChange={(value) => update("image", value)} />
+          <ImageUploadField value={field("image")} onChange={(value) => { update("image", value); if (value !== field("image")) update("imageAlt", ""); }} />
+          <Field wide label="FEATURED IMAGE ALT TEXT" value={field("imageAlt")} onChange={(value) => update("imageAlt", value)} placeholder="Describe what the image shows" />
           <Field label="PUBLISH DATE" value={field("date")} onChange={(v) => update("date", v)} readOnly hint="Automatically set to today for new posts." />
           <Field label="CATEGORY" value={field("category")} onChange={(v) => update("category", v)} placeholder="INSIGHTS" />
           <div className={[styles.field, styles.wide].join(" ")}>

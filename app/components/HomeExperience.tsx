@@ -3,7 +3,7 @@ import EnquiryActions from "./EnquiryActions";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import AxiomWebGL from "./AxiomWebGL";
+import HomeHeroVisual from "./HomeHeroVisual";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import type { PortfolioProject, ServiceItem } from "../../lib/content-types";
@@ -341,7 +341,7 @@ export default function HomeExperience({ services, portfolio }: { services: Serv
 
       <div className="hero-about scene-dark">
         <div className="hero-canvas-shell">
-          <AxiomWebGL />
+          <HomeHeroVisual />
         </div>
 
       <section id="home" className="hero scene-dark" data-hero-scroll>

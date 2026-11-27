@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageStructuredData } from "./components/StructuredData";
 import HomeExperience from "./components/HomeExperience";
 import { getPortfolioProjects, getServices } from "../lib/content-store";
 
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [services, portfolio] = await Promise.all([getServices(), getPortfolioProjects()]);
-  return <HomeExperience services={services} portfolio={portfolio} />;
+  return <><PageStructuredData path="/" name="Web Design & SEO in St. Catharines | Assist My Day" /><HomeExperience services={services} portfolio={portfolio} /></>;
 }

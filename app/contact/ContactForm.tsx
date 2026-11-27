@@ -41,6 +41,7 @@ export default function ContactForm({ redirectOnSuccess = false, initialService 
       setPhone("");
       setStatus("success");
       setMessage("Thank you. Your project details were sent successfully.");
+      window.gtag?.("event", "generate_lead", { send_to: "G-9YZYJHZGX0", lead_source: "website_enquiry" });
       window.gtag?.("event", "conversion", {
         send_to: "AW-16698948314/u2MjCPP0wpQdENr11po-",
         value: 1.0,

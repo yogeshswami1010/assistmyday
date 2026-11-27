@@ -31,6 +31,8 @@ export type ArticleSection = {
 };
 
 export type BlogArticle = {
+  imageAlt?: string;
+  updatedAt?: string;
   id?: number;
   slug: string;
   category: string;

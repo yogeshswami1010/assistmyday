@@ -34,5 +34,5 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   if (!article) notFound();
   const recent = allArticles.filter((item) => item.slug !== article.slug).slice(0, 5);
   const related = recent.slice(0, 2);
-  return <InnerPages active="BLOG"><BlogArticleExperience article={article} related={related} recent={recent} /></InnerPages>;
+  return <InnerPages active="BLOG" page={{ path: "/blog/" + article.slug, name: article.title, parent: { path: "/blog", name: "Blog" } }}><BlogArticleExperience article={article} related={related} recent={recent} /></InnerPages>;
 }
