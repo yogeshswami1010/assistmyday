@@ -19,9 +19,9 @@ export default function ContactForm({ redirectOnSuccess = false, initialService 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!email.trim() && !phone.trim()) {
+    if (!email.trim() || !phone.trim()) {
       setStatus("error");
-      setMessage("Please enter an email address or phone number.");
+      setMessage("Please enter your email address and phone number.");
       return;
     }
     setStatus("sending");
@@ -58,17 +58,17 @@ export default function ContactForm({ redirectOnSuccess = false, initialService 
     <form className="contact-form" onSubmit={submit}>
       <p className="contact-form-intro">Tell us about your project — we reply within 1 business day, or <a href="tel:+19053748878">call (905) 374-8878</a>.</p>
       <label>YOUR NAME<input type="text" name="name" autoComplete="name" maxLength={160} required /></label>
-      <label>EMAIL<input type="email" name="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required={!phone.trim()} /></label>
+      <label>EMAIL<input type="email" name="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
       <label>COMPANY<input type="text" name="company" autoComplete="organization" maxLength={180} /></label>
-      <label>PHONE<input type="tel" name="phone" autoComplete="tel" maxLength={60} value={phone} onChange={(event) => setPhone(event.target.value)} required={!email.trim()} /></label>
-      <label>SERVICE NEEDED<select name="service" defaultValue={initialService}>
+      <label>PHONE<input type="tel" name="phone" autoComplete="tel" maxLength={60} value={phone} onChange={(event) => setPhone(event.target.value)} required /></label>
+      <label>SERVICE NEEDED<select name="service" defaultValue={initialService} required>
         <option value="">Select a service</option>
         {["Web Design", "SEO", "Google Ads", "Branding", "Software", "Not sure", "Free Audit"].map((service) => <option key={service}>{service}</option>)}
       </select></label>
       <label>BUDGET RANGE<select name="budget" defaultValue="Not sure / Discuss with us">
         <option>Not sure / Discuss with us</option>
       </select></label>
-      <label className="contact-message">HOW CAN WE HELP?<textarea name="message" rows={6} minLength={10} maxLength={5000} required /></label>
+      <label className="contact-message">HOW CAN WE HELP? (OPTIONAL)<textarea name="message" rows={6} maxLength={5000} /></label>
       <label className="contact-consent">
         <input type="checkbox" name="consent" value="yes" required />
         <span>I agree to the <a href="/privacy-policy">Privacy Policy</a> and consent to receive messages from Assistmyday about my enquiry.</span>

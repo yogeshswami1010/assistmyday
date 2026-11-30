@@ -39,15 +39,14 @@ export async function POST(request: NextRequest) {
     ipAddress: clean(request.headers.get("x-forwarded-for")?.split(",")[0], 64),
     userAgent: clean(request.headers.get("user-agent"), 500),
   };
-  const service = clean(payload.service, 100) || "Not specified";
+  const service = clean(payload.service, 100);
   const budget = clean(payload.budget, 100) || "Not specified";
 
-  if (!submission.name || (!submission.email && !submission.phone) ||
+  if (!submission.name || !submission.email || !submission.phone || !service ||
       (submission.email && !EMAIL_PATTERN.test(submission.email)) ||
       (submission.phone && !/^[+\d\s().-]+$/.test(submission.phone)) ||
-      (submission.phone && !/^\d{7,15}$/.test(submission.phone.replace(/\D/g, ""))) ||
-      submission.message.length < 10) {
-    return NextResponse.json({ error: "Please enter your name, a valid email address or phone number, and a message of at least 10 characters." }, { status: 422 });
+      (submission.phone && !/^\d{7,15}$/.test(submission.phone.replace(/\D/g, "")))) {
+    return NextResponse.json({ error: "Please enter your name, a valid email address, a valid phone number, and the service needed." }, { status: 422 });
   }
   // Keep service and budget visible in the existing admin enquiry record.
   submission.message = `Service needed: ${service}\nBudget range: ${budget}\n\n${submission.message}`;
@@ -64,7 +63,7 @@ export async function POST(request: NextRequest) {
   const smtpPort = Number(process.env.SMTP_PORT || 465);
   const smtpUser = process.env.SMTP_USER;
   const smtpPassword = process.env.SMTP_PASSWORD;
-  const to = process.env.CONTACT_TO_EMAIL || "assistmyday@gmail.com";
+  const to = "kollins@assistmyday.com";
   const from = process.env.CONTACT_FROM_EMAIL || smtpUser;
   if (!smtpUser || !smtpPassword || !from) {
     await setContactSubmissionEmailStatus(submissionId, false, "SMTP is not configured.");
