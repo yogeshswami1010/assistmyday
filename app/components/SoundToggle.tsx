@@ -39,7 +39,6 @@ export default function SoundToggle() {
         <path d="M11 4 5 9H2v6h3l6 5Z" />
         {muted ? <path d="m16 9 6 6m0-6-6 6" /> : <><path d="M15 8a6 6 0 0 1 0 8" /><path d="M18 5a10 10 0 0 1 0 14" /></>}
       </svg>
-      <span>{muted ? "UNMUTE" : "MUTE"}</span>
     </button>
   );
 }
