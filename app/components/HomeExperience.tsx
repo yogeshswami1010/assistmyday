@@ -353,7 +353,7 @@ export default function HomeExperience({ services, portfolio }: { services: Serv
             <div className="hero-scanlines" />
           </div>
           <div className="hero-lines"><i /><i /><i /><i /><i /><i /><i /></div>
-          <div className="hero-title"><h1>Web Design, SEO &amp; Digital Marketing in <em>St. Catharines, Niagara Region</em></h1><EnquiryActions /></div>
+          <div className="hero-title"><h1>Web Design, SEO &amp; Digital Marketing in <em>St. Catharines, Niagara Region.</em></h1><EnquiryActions /></div>
           <div className="hero-status">
             <div className="est"><span>◎</span><small>ST. CATHARINES</small></div>
 
