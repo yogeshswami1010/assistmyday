@@ -102,3 +102,11 @@
   .mobileContactBar a{display:grid;place-items:center;min-height:46px;padding:8px;color:#fff;border:1px solid #5bb8e8;border-radius:8px;font-size:14px}
   .mobileContactBar a:last-child{background:#5bb8e8;color:#080917}
 }
+
+.headerCta{font-family:var(--font-geist-sans),sans-serif;font-size:18px;font-weight:600}
+.soundToggle{flex:0 0 auto;min-width:44px;min-height:44px;padding:10px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #5bb8e88c;border-radius:12px;background:#17174fb8;color:#fff;font:12px/1 monospace;cursor:pointer}
+.soundToggle[aria-pressed="true"]{color:#5bb8e8}
+.soundToggle:focus-visible{outline:2px solid #5bb8e8;outline-offset:4px}
+@media(min-width:901px) and (max-width:1200px){.headerCta{font-size:16px}.soundToggle span{display:none}}
+@media(max-width:900px){.soundToggle{width:44px;padding:10px}.soundToggle span{display:none}}
+@media(max-width:380px){.headerInner{gap:7px}.brand{width:140px}.menuButton{padding-inline:10px;font-size:13px}}

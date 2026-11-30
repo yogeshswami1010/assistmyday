@@ -345,7 +345,7 @@ export default function HomeExperience({ services, portfolio }: { services: Serv
         </div>
 
       <section id="home" className="hero scene-dark" data-hero-scroll>
-        <audio ref={heroAudioRef} src="/audio/hero-sci-fi-ambient.mp3" loop preload="auto" aria-hidden="true" />
+        <audio data-site-audio ref={heroAudioRef} src="/audio/hero-sci-fi-ambient.mp3" loop preload="auto" aria-hidden="true" />
         <div className="hero-sticky">
           <div className="grain" />
           <div className="hero-3d">
@@ -440,7 +440,7 @@ export default function HomeExperience({ services, portfolio }: { services: Serv
       </section>
 
       <section ref={servicesSectionRef} id="services" className="services scene-dark" data-scrollscene>
-        <audio ref={servicesAudioRef} src="/audio/thunder.mp3" loop preload="auto" aria-hidden="true" />
+        <audio data-site-audio ref={servicesAudioRef} src="/audio/thunder.mp3" loop preload="auto" aria-hidden="true" />
         <div className="sticky service-sticky">
           <video
             className="services-bg-video"

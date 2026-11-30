@@ -4,6 +4,7 @@ import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./InnerPages.module.css";
+import SoundToggle from "./SoundToggle";
 
 const navigation = [
   { label: "HOME", href: "/" },
@@ -52,6 +53,7 @@ export default function SiteHeader({ active }: { active: string }) {
           <a className={styles.headerCta} href="tel:+19053748878">
             <span>+1 (905) 374-8878</span><b aria-hidden="true">↗</b>
           </a>
+          <SoundToggle />
           <button className={styles.menuButton} onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="site-mobile-nav">
             MENU <span>{menuOpen ? "×" : "＝"}</span>
           </button>
