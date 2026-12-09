@@ -1,7 +1,7 @@
 .hero.hero h1{line-height:1.02;letter-spacing:-.035em;font-size:clamp(48px,4.7vw,88px)}
 .hero .copy{display:block}
 .capability.capability{min-width:0;min-height:480px}
-.capability.capability h3{margin-top:70px;font-size:clamp(30px,2.8vw,48px);line-height:1.08}
+.capability.capability h3{margin-top:70px;font-size:clamp(30px,1.8vw,48px);line-height:1.08}
 .capability.capability p{max-width:none;line-height:1.65}
 .capability>a{display:inline-block;margin-top:26px;padding-bottom:8px;border-bottom:1px solid currentColor;font-size:16px}
 .workCopy{max-width:850px;margin-left:auto}.workCopy p{font-size:20px;line-height:1.65;color:#565c74}.workCopy a{display:flex;justify-content:space-between;max-width:360px;padding:20px 0;border-bottom:1px solid #17174f;font:16px monospace}
