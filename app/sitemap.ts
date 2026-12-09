@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = "https://assistmyday.com";
   const pages = [
     "/", "/services", "/services/websites-ecommerce", "/services/performance-marketing",
-    "/services/seo", "/services/brand-content-social", "/services/custom-software-development",
+    "/services/seo", "/services/google-meta-ads", "/services/brand-content-social", "/services/custom-software-development",
     "/portfolio", "/blog", "/contact", "/privacy-policy", "/terms-and-conditions",
   ];
   const articles = await getBlogArticles();
@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pages.map(path => ({
       url: origin + path,
       // Content revision dates, rather than the time a crawler requests the feed.
-      lastModified: ["/privacy-policy", "/terms-and-conditions"].includes(path) ? "2026-10-29" : "2026-11-27",
+      lastModified: ["/services/seo", "/services/google-meta-ads", "/services/performance-marketing", "/services"].includes(path) ? "2026-12-09" : ["/privacy-policy", "/terms-and-conditions"].includes(path) ? "2026-10-29" : "2026-11-27",
     })),
     ...articles.map(article => {
       const modified = new Date(article.updatedAt || article.date);

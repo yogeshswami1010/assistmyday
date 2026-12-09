@@ -148,7 +148,7 @@ export default function ServicesExperience({ services }: { services: ServiceItem
                   <p>{service.copy}</p>
                 </div>
                 <div className={styles.panelFooter}>
-                  <div><p>OUR CORE CAPABILITIES</p><ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                  <div><p>OUR CORE CAPABILITIES</p><ul>{service.items.map((item) => <li key={item}>{index === 2 && item === "SEO" ? <Link href="/services/seo">{item}</Link> : index === 2 && item === "Paid media" ? <Link href="/services/google-meta-ads">{item}</Link> : item}</li>)}</ul></div>
                   <a href={["/services/custom-software-development", "/services/websites-ecommerce", "/services/performance-marketing", "/services/brand-content-social"][index] || "/contact"} aria-label={`Explore ${service.title}`}>EXPLORE SERVICE <span>↗</span></a>
                 </div>
               </div>

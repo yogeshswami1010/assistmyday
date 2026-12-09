@@ -1,0 +1,11 @@
+.hero{grid-template-columns:1fr!important;gap:32px!important;padding-bottom:70px!important}
+.hero h1{max-width:1100px;font-size:clamp(42px,5.2vw,80px)!important;line-height:1.08!important;overflow-wrap:break-word}
+.hero>p{max-width:880px!important;font-size:clamp(18px,1.5vw,22px);line-height:1.65}
+.services,.work,.faq,.contact{padding:72px max(24px,8vw);color:#17174f;background:#f7f9fc}
+.services article{display:grid;grid-template-columns:64px 1fr;gap:24px;max-width:1100px;margin:auto;padding:36px 0;border-bottom:1px solid #17174f25}
+.services article>span{font:14px monospace;color:#41647e;padding-top:8px}
+.services h2,.work h2,.faq h2,.contact h2{font-size:clamp(28px,3vw,42px);line-height:1.15;font-weight:400;margin:0 0 20px}
+.services p,.work p,.faq p,.contact p{max-width:850px;font-size:18px;line-height:1.75;margin:0 0 24px}
+.services a,.contact p a{color:#17174f;text-decoration:underline;text-underline-offset:4px}
+.work{background:#eaf1f7}.faq details{max-width:1000px;border-bottom:1px solid #17174f30;padding:24px 0}.faq summary{font-size:21px;line-height:1.4;cursor:pointer}.faq details p{margin:20px 0 0}.contact{background:#eaf1f7}.contact>p:last-child{margin-top:28px}
+@media(max-width:600px){.hero{padding-top:130px!important}.services,.work,.faq,.contact{padding:48px 24px}.services article{grid-template-columns:1fr;gap:12px;padding:28px 0}.services p,.work p,.faq p,.contact p{font-size:17px}}
